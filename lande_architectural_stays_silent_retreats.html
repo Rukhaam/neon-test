@@ -1,0 +1,3211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LANDE — Architectural Stays &amp; Silent Retreats, India</title>
+
+  <!-- Plus Jakarta Sans (Weights 300–800) — Sole External Typography Dependency -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — TYPOGRAPHY SCALE & FLAT MONOCHROME INK HIERARCHY
+          Strict Rules:
+          - Zero background gradients anywhere (solid flat colors & flat rgba scrims only)
+          - CSS mask-image used strictly for marquee/border edge fades & giant wordmark
+          - 0px border-radius globally, zero shadows, zero blur glassmorphism
+       ========================================================================== */
+    :root {
+      /* Flat Ink & Surface Palette */
+      --bg-page: #FFFFFF;
+      --bg-surface: #F7F7F5;
+      --ink-primary: #0A0A0A;
+      --ink-secondary: #4A4A46;
+      --ink-muted: #767670;
+      --ink-heading-muted: #6E6E6A;
+      --border-dotted: #BFBFB8;
+      --border-strong: #0A0A0A;
+
+      /* Disciplined Editorial Type Scale (Plus Jakarta Sans) */
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --text-micro: 0.75rem;                                /* 12px — eyebrows, coordinates, stamps */
+      --text-sm: 0.875rem;                                  /* 14px — metadata, nav, inputs, footer */
+      --text-base: 1rem;                                    /* 16px — body copy & descriptions */
+      --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);       /* 17px–20px — editorial intros */
+      --text-h3: clamp(1.25rem, 1.8vw, 1.5rem);             /* 20px–24px — card & module titles */
+      --text-h2: clamp(2rem, 4.2vw, 3.35rem);               /* 32px–54px — section headings */
+      --text-h1: clamp(1.05rem, 3.5vw, 3.45rem);            /* Single-line typewriter hero display */
+
+      /* Spatial & Motion Tokens */
+      --container-max: 1360px;
+      --gutter: clamp(1rem, 3.2vw, 3rem);
+      --section-pad: clamp(5rem, 9vw, 8.5rem);
+      --header-h: 76px;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & BASE EDITORIAL TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-size: var(--text-base);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background-color: var(--ink-primary);
+      color: var(--bg-page);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .section {
+      padding-block: var(--section-pad);
+    }
+
+    .section--surface {
+      background-color: var(--bg-surface);
+      border-top: 1px dotted var(--border-dotted);
+      border-bottom: 1px dotted var(--border-dotted);
+    }
+
+    /* Typographic Utility Classes */
+    .eyebrow {
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-h2 {
+      font-size: var(--text-h2);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .muted-heading {
+      color: var(--ink-heading-muted);
+      font-weight: 300;
+    }
+
+    .heading-h3 {
+      font-size: var(--text-h3);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .lead-copy {
+      font-size: var(--text-lead);
+      font-weight: 300;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .body-copy {
+      font-size: var(--text-base);
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .meta-sm {
+      font-size: var(--text-sm);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       3. SHARP '+'-CORNER DOTTED-BORDER ARCHITECTURAL CARDS
+       ========================================================================== */
+    .arch-card {
+      position: relative;
+      background-color: var(--bg-page);
+      border: 1px dotted var(--border-dotted);
+      transition: border-color 0.35s var(--ease-editorial), background-color 0.35s var(--ease-editorial);
+    }
+
+    .arch-card--strong {
+      border-color: var(--border-strong);
+    }
+
+    .arch-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Crisp '+' Crosshair Markers at All Four Corners */
+    .corner-plus {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 25;
+      transition: transform 0.45s var(--ease-editorial);
+    }
+
+    .corner-plus::before,
+    .corner-plus::after {
+      content: '';
+      position: absolute;
+      background-color: var(--ink-muted);
+      transition: background-color 0.35s var(--ease-editorial);
+    }
+
+    .corner-plus::before {
+      top: 5px;
+      left: 0;
+      width: 11px;
+      height: 1px;
+    }
+
+    .corner-plus::after {
+      left: 5px;
+      top: 0;
+      width: 1px;
+      height: 11px;
+    }
+
+    .corner-plus--tl { top: -6px; left: -6px; }
+    .corner-plus--tr { top: -6px; right: -6px; }
+    .corner-plus--bl { bottom: -6px; left: -6px; }
+    .corner-plus--br { bottom: -6px; right: -6px; }
+
+    .arch-card--strong > .corner-plus::before,
+    .arch-card--strong > .corner-plus::after {
+      background-color: var(--ink-primary);
+    }
+
+    .arch-card:hover > .corner-plus {
+      transform: rotate(90deg);
+    }
+
+    .arch-card:hover > .corner-plus::before,
+    .arch-card:hover > .corner-plus::after {
+      background-color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       4. FLAT BUTTONS & FORM CONTROLS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 46px;
+      padding: 0 1.4rem;
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      line-height: 1;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn--ink {
+      background-color: var(--ink-primary);
+      color: var(--bg-page);
+      border-color: var(--ink-primary);
+    }
+
+    .btn--ink:hover {
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+    }
+
+    .btn--dotted {
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      border: 1px dotted var(--border-strong);
+    }
+
+    .btn--dotted:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-page);
+      border-style: solid;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 0.85rem;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      border: 1px dotted var(--border-dotted);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       5. FIXED MINIMALIST HEADER (HEIGHT: 76PX)
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background-color: var(--bg-page);
+      border-bottom: 1px dotted var(--border-dotted);
+      z-index: 40;
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .brand-crosshair {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border: 1px dotted var(--border-strong);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .nav-link {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px dotted transparent;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+      border-bottom-color: var(--border-strong);
+    }
+
+    .nav-link-num {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-reserve-cta {
+      display: none;
+      min-height: 40px;
+      padding: 0 1.2rem;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background-color: var(--bg-page);
+      border: 1px dotted var(--border-strong);
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      background-color: var(--bg-page);
+      border-bottom: 1px dotted var(--border-strong);
+      z-index: 39;
+      padding: 1.25rem var(--gutter) 1.75rem;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.95rem 0;
+      border-bottom: 1px dotted var(--border-dotted);
+      font-size: var(--text-base);
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+      .header-reserve-cta { display: inline-flex; }
+      .mobile-menu-btn { display: none; }
+      .mobile-drawer.is-open { display: none; }
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION — FULL-BLEED COVER (Z:1), FLAT SCRIM (Z:2), TEXT (Z:20)
+          AND SINGLE-LINE TYPEWRITER H1
+       ========================================================================== */
+    .hero {
+      position: relative;
+      margin-top: var(--header-h);
+      min-height: calc(92vh - var(--header-h));
+      min-height: clamp(640px, calc(92vh - var(--header-h)), 920px);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--ink-primary);
+      overflow: hidden;
+    }
+
+    /* Pure Cover Image Layer at z-index: 1 with Left-to-Right Wipe + Scale Up */
+    .hero-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* Flat Solid Semi-Transparent Scrim at z-index: 2 (ZERO Gradients) */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background-color: rgba(10, 10, 10, 0.44);
+      pointer-events: none;
+    }
+
+    /* High z-index Editorial Content Overlay (z-index: 20) */
+    .hero-foreground {
+      position: relative;
+      z-index: 20;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.25rem);
+      gap: clamp(2rem, 4.5vw, 3.5rem);
+    }
+
+    .hero-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+    }
+
+    .hero-index-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-index-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #FFFFFF;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .hero-coords {
+      font-size: var(--text-micro);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.85);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-center {
+      margin-block: auto;
+      padding-block: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .hero-edition {
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0 0 1.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* CRITICAL: Single-Line Non-Wrapping Typewriter Heading with Relaxed Spacing */
+    .hero-typewriter-wrap {
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+    }
+
+    .hero-h1 {
+      margin: 0;
+      font-size: var(--text-h1);
+      font-weight: 500;
+      text-transform: uppercase;
+      white-space: nowrap;
+      letter-spacing: clamp(0.08em, 0.14vw + 0.08em, 0.15em);
+      line-height: 1.15;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.02em;
+      background-color: #FFFFFF;
+      margin-left: 0.22em;
+      flex-shrink: 0;
+      animation: lande-blink 0.9s steps(1, end) infinite;
+    }
+
+    @keyframes lande-blink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+
+    .hero-lead {
+      max-width: 640px;
+      font-size: var(--text-lead);
+      font-weight: 300;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    /* Integrated Sharp Booking Bar at Bottom of Hero (z-index: 20) */
+    .booking-bar {
+      background-color: var(--bg-page);
+      padding: clamp(1.15rem, 2.2vw, 1.75rem);
+      color: var(--ink-primary);
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    @media (min-width: 640px) {
+      .booking-form {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .booking-submit-cell {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .booking-form {
+        grid-template-columns: 1.45fr 1fr 1fr 0.95fr 0.95fr;
+        gap: 1.15rem;
+      }
+      .booking-submit-cell {
+        grid-column: auto;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      margin-bottom: 0.5rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .guest-stepper {
+      height: 46px;
+      border: 1px dotted var(--border-dotted);
+      background-color: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.25rem;
+    }
+
+    .stepper-btn {
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      border: none;
+      color: var(--ink-primary);
+      font-size: 1.05rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .stepper-btn:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .stepper-val {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .search-feedback {
+      display: none;
+      margin-top: 1.1rem;
+      padding-top: 0.9rem;
+      border-top: 1px dotted var(--border-dotted);
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .search-feedback.is-visible {
+      display: flex;
+    }
+
+    .text-action-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-primary);
+      border-bottom: 1px dotted var(--border-strong);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       7. MASKED MARQUEE BAND WITH MASKED TOP & BOTTOM DOTTED BORDERS
+       ========================================================================== */
+    .marquee-section {
+      padding-block: clamp(1.75rem, 3vw, 2.75rem);
+      background-color: var(--bg-page);
+    }
+
+    .masked-marquee {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px dotted var(--border-strong);
+      border-bottom: 1px dotted var(--border-strong);
+      padding-block: 1.35rem;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 1) 11%,
+        rgba(0, 0, 0, 1) 89%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 1) 11%,
+        rgba(0, 0, 0, 1) 89%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: lande-marquee 44s linear infinite;
+      will-change: transform;
+    }
+
+    .masked-marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .marquee-item {
+      padding-inline: 2rem;
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .marquee-item span {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .marquee-sep {
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      font-weight: 400;
+    }
+
+    @keyframes lande-marquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* Masked Horizontal Dotted Section Rule */
+    .masked-divider {
+      width: 100%;
+      height: 1px;
+      border-top: 1px dotted var(--border-strong);
+      -webkit-mask-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 1) 8%,
+        rgba(0, 0, 0, 1) 92%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 1) 8%,
+        rgba(0, 0, 0, 1) 92%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    /* ==========================================================================
+       8. IMAGE ANIMATIONS (L-TO-R WIPE + SCALE UP) & HIGH Z-INDEX OVERLAYS
+       ========================================================================== */
+    .media-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+      width: 100%;
+    }
+
+    .media-frame--stay {
+      aspect-ratio: 4 / 3;
+    }
+
+    .media-frame--essay {
+      aspect-ratio: 4 / 5;
+    }
+
+    @media (max-width: 960px) {
+      .media-frame--essay {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    /* Pure Cover Image with L-to-R Clip-Path Wipe & Scale-Up via IntersectionObserver */
+    .img-wipe {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      clip-path: inset(0 100% 0 0);
+      transform: scale(0.96);
+      transition: clip-path 1.1s var(--ease-editorial), transform 1.1s var(--ease-editorial);
+      will-change: clip-path, transform;
+    }
+
+    .img-wipe.is-visible {
+      clip-path: inset(0 0% 0 0);
+      transform: scale(1.04);
+    }
+
+    .arch-card:hover .img-wipe.is-visible {
+      transform: scale(1.08);
+    }
+
+    /* High z-index Text Index Plates Pinned Above Cover Images (z-index: 15) */
+    .img-plate {
+      position: absolute;
+      z-index: 15;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .img-plate--tl {
+      top: 14px;
+      left: 14px;
+      background-color: var(--ink-primary);
+      color: var(--bg-page);
+      border: 1px dotted rgba(255, 255, 255, 0.55);
+    }
+
+    .img-plate--br {
+      bottom: 14px;
+      right: 14px;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      border: 1px dotted var(--border-strong);
+    }
+
+    /* ==========================================================================
+       9. SECTION 01 — THE COLLECTION & ARCHITECTURAL INDEX BAR
+       ========================================================================== */
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+      align-items: end;
+    }
+
+    @media (min-width: 960px) {
+      .section-head {
+        grid-template-columns: 1.45fr 0.85fr;
+        gap: 3rem;
+      }
+    }
+
+    .section-head-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    /* Numbered Architectural Index Bar (Replaces Standard Tabs) */
+    .index-bar-wrap {
+      border-top: 1px dotted var(--border-strong);
+      border-bottom: 1px dotted var(--border-strong);
+      margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 1040px) {
+      .index-bar-wrap {
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: space-between;
+      }
+    }
+
+    .index-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .index-btn {
+      background-color: transparent;
+      border: none;
+      border-right: 1px dotted var(--border-dotted);
+      border-bottom: 1px dotted var(--border-dotted);
+      padding: 1rem 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    @media (min-width: 1040px) {
+      .index-btn {
+        border-bottom: none;
+        padding: 1.15rem 1.45rem;
+      }
+    }
+
+    .index-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .index-btn.is-active {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+    }
+
+    .index-btn-num {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .index-btn.is-active .index-btn-num {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .index-btn-count {
+      font-size: 0.6875rem;
+      color: var(--ink-muted);
+      padding-left: 0.25rem;
+    }
+
+    .index-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.15rem;
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Stays Grid (1 col mobile -> 2 col tablet -> 3 col desktop) */
+    .stays-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    @media (min-width: 720px) {
+      .stays-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .stays-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stay-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stay-media-pad {
+      padding: 0.75rem 0.75rem 0;
+    }
+
+    .stay-body {
+      padding: 1.6rem 1.5rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      flex: 1;
+    }
+
+    .stay-location {
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .stay-specs {
+      padding-top: 0.9rem;
+      margin-top: auto;
+      border-top: 1px dotted var(--border-dotted);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stay-footer {
+      padding: 1.1rem 1.5rem;
+      border-top: 1px dotted var(--border-dotted);
+      background-color: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .stay-price {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stay-price-unit {
+      font-size: var(--text-sm);
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .stay-reserve-btn {
+      background: transparent;
+      border: 1px dotted var(--border-strong);
+      padding: 0.6rem 0.95rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color 0.25s ease, color 0.25s ease, border-style 0.25s ease;
+    }
+
+    .stay-reserve-btn:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-page);
+      border-style: solid;
+    }
+
+    .empty-state {
+      display: none;
+      padding: clamp(3rem, 6vw, 4.5rem) 1.5rem;
+      text-align: center;
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       10. SECTION 02 — THE STANDARD (4-COLUMN ARCHITECTURAL MANIFESTO)
+       ========================================================================== */
+    .standard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1.5rem, 2.5vw, 2rem);
+    }
+
+    @media (min-width: 680px) {
+      .standard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .standard-grid {
+        grid-template-columns: 1.12fr 0.96fr 1.04fr 0.96fr;
+      }
+    }
+
+    .pillar-card {
+      padding: clamp(1.75rem, 2.8vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 295px;
+    }
+
+    .pillar-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 1.25rem;
+      margin-bottom: 2.25rem;
+      border-bottom: 1px dotted var(--border-dotted);
+    }
+
+    .pillar-num {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pillar-tag {
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+    }
+
+    .pillar-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    /* ==========================================================================
+       11. SECTION 03 — FIELD NOTES (FEATURED ARCHITECTURAL ESSAY SPREAD)
+       ========================================================================== */
+    .essay-spread {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 4.5vw, 4rem);
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .essay-spread {
+        grid-template-columns: 1.05fr 1fr;
+      }
+    }
+
+    .essay-photo-card {
+      padding: 0.85rem;
+      background-color: var(--bg-page);
+    }
+
+    .essay-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px dotted var(--border-strong);
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .essay-meta-row strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .essay-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      margin-bottom: 2rem;
+    }
+
+    .pull-quote {
+      margin: 0.35rem 0 0.5rem;
+      padding: 0.35rem 0 0.35rem 1.5rem;
+      border-left: 1px dotted var(--border-strong);
+      font-size: var(--text-lead);
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .season-table-wrap {
+      padding: 1.5rem;
+      background-color: var(--bg-page);
+    }
+
+    .season-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+    }
+
+    .season-table th {
+      text-align: left;
+      padding: 0 0 0.85rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      border-bottom: 1px dotted var(--border-strong);
+    }
+
+    .season-table td {
+      padding: 0.9rem 0.5rem 0.9rem 0;
+      border-bottom: 1px dotted var(--border-dotted);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .season-table tr:last-child td {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .season-name {
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       12. SECTION 04 — IN RESIDENCE (GUEST DISPATCHES)
+       ========================================================================== */
+    .dispatches-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1.5rem, 2.8vw, 2.25rem);
+    }
+
+    @media (min-width: 860px) {
+      .dispatches-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .dispatch-card {
+      padding: clamp(1.75rem, 3vw, 2.35rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .dispatch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px dotted var(--border-dotted);
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dispatch-quote {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 400;
+      line-height: 1.72;
+      color: var(--ink-primary);
+    }
+
+    .dispatch-quote::before {
+      content: '“';
+      display: block;
+      font-size: 2.25rem;
+      font-weight: 300;
+      line-height: 0.7;
+      margin-bottom: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .dispatch-author {
+      padding-top: 1.2rem;
+      border-top: 1px dotted var(--border-dotted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .author-name {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0 0 0.15rem;
+    }
+
+    .author-role {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .author-monogram {
+      width: 38px;
+      height: 38px;
+      border: 1px dotted var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       13. SECTION 05 — PRIVATE CONCIERGE STRIP
+       ========================================================================== */
+    .concierge-box {
+      padding: clamp(2.25rem, 5vw, 4rem);
+      background-color: var(--bg-surface);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: end;
+    }
+
+    @media (min-width: 920px) {
+      .concierge-box {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .concierge-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 560px) {
+      .concierge-form {
+        flex-direction: row;
+        align-items: stretch;
+      }
+      .concierge-form .field-input {
+        flex: 1;
+      }
+    }
+
+    .concierge-feedback {
+      display: none;
+      margin-top: 0.85rem;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .concierge-feedback.is-visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       14. HIGH-SPACED FOOTER & OUTSIDE GIANT BOTTOM-MASKED BRAND WORDMARK
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px dotted var(--border-strong);
+      background-color: var(--bg-page);
+      padding: 76px 0 56px;
+    }
+
+    @media (min-width: 860px) {
+      .site-footer {
+        padding: 128px 0 88px;
+      }
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+      border-bottom: 1px dotted var(--border-dotted);
+    }
+
+    @media (min-width: 640px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1020px) {
+      .footer-grid {
+        grid-template-columns: 1.45fr 1fr 1fr 1.15fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .footer-col-title {
+      font-size: var(--text-micro);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--ink-primary);
+      margin: 0 0 1.35rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .footer-links a {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      font-size: var(--text-micro);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Dedicated Full-Width Brand Display Section — STRICTLY OUTSIDE </footer> */
+    .giant-wordmark-section {
+      width: 100%;
+      background-color: var(--bg-page);
+      overflow: hidden;
+      padding: clamp(1.5rem, 4vw, 3.5rem) 0 clamp(0.75rem, 2vw, 1.5rem);
+      user-select: none;
+    }
+
+    .giant-wordmark {
+      margin: 0;
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: clamp(5.5rem, 23vw, 24rem);
+      font-weight: 800;
+      line-height: 0.82;
+      letter-spacing: -0.04em;
+      color: var(--ink-primary);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.82) 48%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.82) 48%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    /* ==========================================================================
+       15. INTERACTIVE BOOKING MODAL (FLAT '+'-CORNER DOTTED + LIVE 18% GST)
+       ========================================================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(10, 10, 10, 0.62);
+      padding: 1rem;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 820px;
+      margin: auto;
+      background-color: var(--bg-page);
+      padding: clamp(1.5rem, 3.5vw, 2.75rem);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px dotted var(--border-dotted);
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      background-color: var(--bg-page);
+      border: 1px dotted var(--border-strong);
+      color: var(--ink-primary);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-page);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 720px) {
+      .modal-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 2.25rem;
+      }
+    }
+
+    .modal-thumb-wrap {
+      padding: 0.45rem;
+      border: 1px dotted var(--border-dotted);
+      margin-bottom: 1rem;
+    }
+
+    .modal-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+    }
+
+    .modal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-dates-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 480px) {
+      .modal-dates-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .tariff-box {
+      border: 1px dotted var(--border-strong);
+      background-color: var(--bg-surface);
+      padding: 1.15rem 1.25rem;
+      margin-block: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tariff-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--ink-secondary);
+    }
+
+    .tariff-row strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .tariff-total {
+      padding-top: 0.75rem;
+      margin-top: 0.2rem;
+      border-top: 1px dotted var(--border-dotted);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .modal-actions .btn--ink {
+      flex: 1;
+    }
+
+    .modal-success {
+      display: none;
+      text-align: center;
+      padding: 1.5rem 0 0.75rem;
+    }
+
+    .modal-success.is-visible {
+      display: block;
+    }
+
+    .modal-form-view.is-hidden {
+      display: none;
+    }
+
+    .booking-ref-plate {
+      display: inline-block;
+      margin-block: 1.5rem 2rem;
+      padding: 0.85rem 1.5rem;
+      border: 1px dotted var(--border-strong);
+      background-color: var(--bg-surface);
+      font-size: var(--text-micro);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       16. INTERSECTIONOBSERVER EDITORIAL REVEAL ANIMATIONS
+       ========================================================================== */
+    .reveal-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .reveal-line {
+      display: block;
+      transform: translateY(105%);
+      opacity: 0;
+      transition: transform 0.9s var(--ease-editorial), opacity 0.65s ease;
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal-line.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s var(--ease-editorial), transform 0.8s var(--ease-editorial), border-color 0.35s var(--ease-editorial);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-rule {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 1.05s var(--ease-editorial);
+    }
+
+    .reveal-rule.is-visible {
+      transform: scaleX(1);
+    }
+
+    /* Reduced Motion Compliance */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .img-wipe {
+        clip-path: inset(0 0% 0 0) !important;
+        transform: scale(1) !important;
+      }
+      .reveal-line,
+      .reveal-card,
+      .reveal-rule {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .typewriter-cursor {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       FIXED MINIMALIST HEADER (76px)
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark" aria-label="Lande Home">
+        <span class="brand-crosshair" aria-hidden="true">+</span>
+        <span>LANDE</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#collection" class="nav-link"><span class="nav-link-num">01</span>Collection</a>
+        <a href="#standard" class="nav-link"><span class="nav-link-num">02</span>Standard</a>
+        <a href="#field-notes" class="nav-link"><span class="nav-link-num">03</span>Field Notes</a>
+        <a href="#in-residence" class="nav-link"><span class="nav-link-num">04</span>In Residence</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#hero-booking" class="btn btn--ink header-reserve-cta">Reserve</a>
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg id="icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+          <svg id="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:none;">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-list" aria-label="Mobile Navigation">
+      <a href="#collection" class="mobile-drawer-link"><span>Collection</span><span class="eyebrow">01</span></a>
+      <a href="#standard" class="mobile-drawer-link"><span>Standard</span><span class="eyebrow">02</span></a>
+      <a href="#field-notes" class="mobile-drawer-link"><span>Field Notes</span><span class="eyebrow">03</span></a>
+      <a href="#in-residence" class="mobile-drawer-link"><span>In Residence</span><span class="eyebrow">04</span></a>
+      <a href="#hero-booking" class="btn btn--ink" style="margin-top:1.25rem;width:100%;">Reserve a Stay</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- =========================================================================
+         HERO SECTION — FULL-BLEED COVER (Z:1), FLAT SCRIM (Z:2), HIGH Z-INDEX (Z:20)
+         ========================================================================= -->
+    <section class="hero" aria-label="Lande Architectural Stays Hero">
+      <!-- Full-Bleed Architectural Cover Photo (z-index: 1) -->
+      <div class="hero-cover">
+        <img
+          id="hero-cover-img"
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=85"
+          alt="Minimalist architectural retreat framed in stone, glass, and daylight"
+          class="img-wipe"
+          onerror="this.onerror=null;this.src='https://placehold.co/2200x1300/181816/FFFFFF?text=LANDE+ARCHITECTURAL+RETREATS';"
+        />
+      </div>
+
+      <!-- Flat Solid Semi-Transparent Dark Scrim (z-index: 2, Zero Gradients) -->
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <!-- High z-index Editorial Foreground (z-index: 20) -->
+      <div class="container hero-foreground">
+        <!-- Top Row Index Bar -->
+        <div class="hero-top-bar">
+          <div class="hero-index-label">
+            <span class="hero-index-dot" aria-hidden="true"></span>
+            <span>INDEX 00 / ARCHITECTURAL HOSPITALITY &mdash; INDIA</span>
+          </div>
+          <div id="hero-coords-ticker" class="hero-coords">
+            32.24° N, 78.03° E · SPITI — GOA — LADAKH
+          </div>
+        </div>
+
+        <!-- Centerpiece Single-Line Typewriter Heading & Editorial Lead -->
+        <div class="hero-center">
+          <p class="hero-edition">ARCHIVE EDITION 2026 &middot; SIX PRIVATE RESIDENCES</p>
+
+          <div class="hero-typewriter-wrap">
+            <h1 class="hero-h1" aria-label="STAYS SHAPED BY SILENCE">
+              <span id="typewriter-text"></span><span class="typewriter-cursor" aria-hidden="true"></span>
+            </h1>
+          </div>
+
+          <p class="hero-lead">
+            Rammed earth in Spiti, laterite courtyards in Goa, and timber sanctuaries in Coorg. Six privately owned architectural residences, bookable by the night.
+          </p>
+        </div>
+
+        <!-- Integrated Sharp '+'-Corner Dotted Booking Bar -->
+        <div id="hero-booking" class="arch-card arch-card--strong booking-bar">
+          <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+          <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+          <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+          <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+          <form id="hero-search-form" class="booking-form" novalidate>
+            <div>
+              <label for="search-destination" class="field-label">01 / Destination</label>
+              <select id="search-destination" class="field-input">
+                <option value="all">All Indian Regions (06)</option>
+                <option value="spiti">Spiti Valley, Himachal Pradesh</option>
+                <option value="goa">Assagao, Goa</option>
+                <option value="ladakh">Leh, Ladakh</option>
+                <option value="kerala">Munnar, Kerala</option>
+                <option value="rajasthan">Jodhpur, Rajasthan</option>
+                <option value="coorg">Madikeri, Coorg</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="search-checkin" class="field-label">02 / Check-In</label>
+              <input id="search-checkin" type="date" class="field-input" />
+            </div>
+
+            <div>
+              <label for="search-checkout" class="field-label">03 / Check-Out</label>
+              <input id="search-checkout" type="date" class="field-input" />
+            </div>
+
+            <div>
+              <span class="field-label">04 / Guests</span>
+              <div class="guest-stepper">
+                <button type="button" id="hero-guests-dec" class="stepper-btn" aria-label="Decrease guests">&minus;</button>
+                <span id="hero-guests-val" class="stepper-val">02 Guests</span>
+                <button type="button" id="hero-guests-inc" class="stepper-btn" aria-label="Increase guests">+</button>
+              </div>
+            </div>
+
+            <div class="booking-submit-cell">
+              <button type="submit" class="btn btn--ink" style="width:100%;">
+                <span>Explore Stays</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="search-feedback" class="search-feedback">
+            <span id="search-feedback-copy"></span>
+            <button type="button" id="search-reset-btn" class="text-action-btn">Clear Filter</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         MASKED ARCHITECTURAL MARQUEE WITH MASKED TOP & BOTTOM DOTTED BORDERS
+         ========================================================================= -->
+    <section class="marquee-section" aria-label="Featured Architectural Regions">
+      <div class="container">
+        <div class="masked-marquee">
+          <div class="marquee-track">
+            <!-- Sequence A -->
+            <div class="marquee-group">
+              <span class="marquee-item">01 SPITI VALLEY <span>&middot; RAMMED EARTH</span></span>
+              <span class="marquee-sep" aria-hidden="true">+</span>
+              <span class="marquee-item">02 ASSAGAO GOA <span>&middot; LATERITE &amp; LIME</span></span>
+              <span class="marquee-sep" aria-hidden="true">+</span>
+              <span class="marquee-item">03 LEH LADAKH <span>&middot; PASSIVE SOLAR</span></span>
+              <span class="marquee-sep" aria-hidden="true">+</span>
+              <span class="marquee-item">04 MUNNAR KERALA <span>&middot; TEA ESTATE GLASS</span></span>
+              <span class="marquee-sep" aria-hidden="true">+</span>
+              <span class="marquee-item">05 JODHPUR <span>&middot; HAND-CHISELED SANDSTONE</span></span>
+              <span class="marquee-sep" aria-hidden="true">+</span>
+              <span class="marquee-item">06 COORG <span>&middot; DEODAR &amp; MONSOON PAVILIONS</span></span>
+              <span class="marquee-sep" aria-hidden="true">+</span>
+            </div>
+            <!-- Sequence B (Seamless Loop Duplicate) -->
+            <div class="marquee-group" aria-hidden="true">
+              <span class="marquee-item">01 SPITI VALLEY <span>&middot; RAMMED EARTH</span></span>
+              <span class="marquee-sep">+</span>
+              <span class="marquee-item">02 ASSAGAO GOA <span>&middot; LATERITE &amp; LIME</span></span>
+              <span class="marquee-sep">+</span>
+              <span class="marquee-item">03 LEH LADAKH <span>&middot; PASSIVE SOLAR</span></span>
+              <span class="marquee-sep">+</span>
+              <span class="marquee-item">04 MUNNAR KERALA <span>&middot; TEA ESTATE GLASS</span></span>
+              <span class="marquee-sep">+</span>
+              <span class="marquee-item">05 JODHPUR <span>&middot; HAND-CHISELED SANDSTONE</span></span>
+              <span class="marquee-sep">+</span>
+              <span class="marquee-item">06 COORG <span>&middot; DEODAR &amp; MONSOON PAVILIONS</span></span>
+              <span class="marquee-sep">+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 01 — THE COLLECTION (ARCHITECTURAL INDEX + 6 INDIAN RESIDENCES)
+         ========================================================================= -->
+    <section id="collection" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-title">
+            <p class="eyebrow"><span class="reveal-mask"><span class="reveal-line">01 / THE COLLECTION</span></span></p>
+            <h2 class="section-h2">
+              <span class="reveal-mask">
+                <span class="reveal-line" style="--delay: 80ms;">
+                  Six retreats, <span class="muted-heading">chosen for light and stone.</span>
+                </span>
+              </span>
+            </h2>
+          </div>
+          <p class="lead-copy">
+            Filter the archive by terrain or select any residence to inspect seasonal availability, material notes, and transparent INR tariffs.
+          </p>
+        </div>
+
+        <!-- Numbered Architectural Index Bar (Replaces Standard Tabs) -->
+        <div class="index-bar-wrap">
+          <div id="biome-index" class="index-tabs" role="tablist" aria-label="Filter collection by terrain">
+            <button type="button" role="tab" aria-selected="true" class="index-btn is-active" data-biome="all">
+              <span class="index-btn-num">[ 01 ]</span>
+              <span>ALL</span>
+              <span class="index-btn-count" data-count-for="all">06</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="index-btn" data-biome="mountains">
+              <span class="index-btn-num">[ 02 ]</span>
+              <span>MOUNTAINS</span>
+              <span class="index-btn-count" data-count-for="mountains">02</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="index-btn" data-biome="coastal">
+              <span class="index-btn-num">[ 03 ]</span>
+              <span>COASTAL</span>
+              <span class="index-btn-count" data-count-for="coastal">01</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="index-btn" data-biome="desert">
+              <span class="index-btn-num">[ 04 ]</span>
+              <span>DESERT</span>
+              <span class="index-btn-count" data-count-for="desert">01</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="index-btn" data-biome="forest">
+              <span class="index-btn-num">[ 05 ]</span>
+              <span>FOREST</span>
+              <span class="index-btn-count" data-count-for="forest">02</span>
+            </button>
+          </div>
+
+          <div class="index-status">
+            <span id="visible-count-label">SHOWING 06 OF 06</span>
+            <button type="button" id="index-reset-btn" class="text-action-btn" style="display:none;">Reset</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Residences Grid -->
+        <div id="stays-grid" class="stays-grid"></div>
+
+        <!-- Empty Filter State -->
+        <div id="stays-empty" class="arch-card arch-card--strong empty-state">
+          <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+          <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+          <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+          <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+          <p class="eyebrow" style="margin-bottom:0.85rem;">00 / ZERO MATCHES</p>
+          <h3 class="heading-h3" style="margin-bottom:0.75rem;">No residences match the current party size or terrain.</h3>
+          <p class="body-copy" style="max-width:480px;margin:0 auto 1.75rem;">
+            Several high-altitude houses are proportioned exclusively for two guests. Reduce guest count or clear your destination filter to view all six homes.
+          </p>
+          <button type="button" id="empty-reset-btn" class="btn btn--ink">View Complete Index</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expanding Masked Horizontal Dotted Rule -->
+    <div class="container">
+      <div class="masked-divider reveal-rule"></div>
+    </div>
+
+    <!-- =========================================================================
+         SECTION 02 — THE STANDARD (ASYMMETRIC 4-COLUMN ARCHITECTURAL MANIFESTO)
+         ========================================================================= -->
+    <section id="standard" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-title">
+            <p class="eyebrow"><span class="reveal-mask"><span class="reveal-line">02 / THE STANDARD</span></span></p>
+            <h2 class="section-h2">
+              <span class="reveal-mask">
+                <span class="reveal-line" style="--delay: 80ms;">
+                  Nothing added <span class="muted-heading">that the landscape did not ask for.</span>
+                </span>
+              </span>
+            </h2>
+          </div>
+          <p class="lead-copy">
+            Every property in the Lande archive is evaluated on-site across seasons—not for resort amenities, but for thermal honesty, quiet acoustics, and enduring craft.
+          </p>
+        </div>
+
+        <div class="standard-grid">
+          <article class="arch-card pillar-card reveal-card" style="--delay: 40ms;">
+            <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+            <div class="pillar-head">
+              <span class="pillar-num">01</span>
+              <span class="pillar-tag">CRAFT</span>
+            </div>
+            <div class="pillar-copy">
+              <h3 class="heading-h3">Vernacular Materiality</h3>
+              <p class="body-copy">
+                Walls raised from site-excavated earth, hand-dressed laterite, and lime mortar that breathe with monsoon humidity and desert night cold.
+              </p>
+            </div>
+          </article>
+
+          <article class="arch-card pillar-card reveal-card" style="--delay: 110ms;">
+            <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+            <div class="pillar-head">
+              <span class="pillar-num">02</span>
+              <span class="pillar-tag">ARRIVAL</span>
+            </div>
+            <div class="pillar-copy">
+              <h3 class="heading-h3">Unrushed Check-In</h3>
+              <p class="body-copy">
+                No reception desks or plastic keycards. A local house steward meets you at the gate with warm filter coffee, fresh seasonal produce, and the estate keys.
+              </p>
+            </div>
+          </article>
+
+          <article class="arch-card pillar-card reveal-card" style="--delay: 180ms;">
+            <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+            <div class="pillar-head">
+              <span class="pillar-num">03</span>
+              <span class="pillar-tag">AUTHORSHIP</span>
+            </div>
+            <div class="pillar-copy">
+              <h3 class="heading-h3">Direct Architectural Access</h3>
+              <p class="body-copy">
+                Each stay includes a linen-bound house monograph containing section drawings, material provenance, and the architect's original site notes.
+              </p>
+            </div>
+          </article>
+
+          <article class="arch-card pillar-card reveal-card" style="--delay: 250ms;">
+            <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+            <div class="pillar-head">
+              <span class="pillar-num">04</span>
+              <span class="pillar-tag">CLARITY</span>
+            </div>
+            <div class="pillar-copy">
+              <h3 class="heading-h3">Transparent Tariff</h3>
+              <p class="body-copy">
+                Published nightly rates in INR with exact 18% GST itemized before confirmation, inclusive of morning breakfast and private house stewardship.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 03 — FIELD NOTES (FEATURED ARCHITECTURAL ESSAY SPREAD)
+         ========================================================================= -->
+    <section id="field-notes" class="section section--surface">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-title">
+            <p class="eyebrow"><span class="reveal-mask"><span class="reveal-line">03 / FIELD NOTES</span></span></p>
+            <h2 class="section-h2">
+              <span class="reveal-mask">
+                <span class="reveal-line" style="--delay: 80ms;">
+                  Where altitude, monsoon, <span class="muted-heading">and masonry set the pace.</span>
+                </span>
+              </span>
+            </h2>
+          </div>
+          <p class="lead-copy">
+            Notes from our architectural journal examining how climate-responsive Indian residences turn weather into part of the interior experience.
+          </p>
+        </div>
+
+        <div class="essay-spread">
+          <!-- Left: Large Architectural Photograph with L-to-R Wipe + Scale Up + High z-index Index -->
+          <div class="arch-card arch-card--strong essay-photo-card">
+            <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+            <div class="media-frame media-frame--essay">
+              <img
+                src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1500&q=85"
+                alt="Lime-plastered minimalist architectural courtyard lit by oblique afternoon sun"
+                class="img-wipe"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/1200x1500/EAEAE6/0A0A0A?text=ISSUE+04+LIME+%26+LATERITE';"
+              />
+              <span class="img-plate img-plate--tl">ISSUE 04 / MATERIAL STUDY &mdash; LIME &amp; LATERITE</span>
+              <span class="img-plate img-plate--br">15.59° N, 73.77° E</span>
+            </div>
+          </div>
+
+          <!-- Right: Publication Excerpt, Pull-Quote & Seasonal Availability Table -->
+          <div class="reveal-card" style="--delay: 120ms;">
+            <div class="essay-meta-row">
+              <span>READ TIME &middot; <strong>04 MIN</strong></span>
+              <span>ARCHITECT &middot; <strong>STUDIO VAYU</strong></span>
+            </div>
+
+            <div class="essay-prose">
+              <p class="body-copy">
+                In Assagao, red laterite is quarried soft enough to be cut by hand, yet hardens into iron-rich stone after its first coastal monsoon. Rather than sealing these walls behind synthetic paints, our partner studios leave the porous blocks exposed to gather moss, salt air, and afternoon shadow.
+              </p>
+
+              <blockquote class="pull-quote">
+                &ldquo;A good house does not insulate you from a region; it edits the heat, wind, and glare until you can finally sit still inside them.&rdquo;
+              </blockquote>
+
+              <p class="body-copy">
+                Across three thousand metres of vertical altitude—from Spiti's compressed mud walls to Munnar's steel-and-glass ridges—every Lande home is scheduled around the Indian calendar so guests arrive when light and climate align naturally with the building's geometry.
+              </p>
+            </div>
+
+            <!-- Crisp Seasonal Availability Table -->
+            <div class="arch-card arch-card--strong season-table-wrap">
+              <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+              <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+              <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+              <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+              <table class="season-table" aria-label="Seasonal Indian Retreat Guide">
+                <thead>
+                  <tr>
+                    <th>Season</th>
+                    <th>Window</th>
+                    <th>Ideal Residences</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="season-name">Winter</td>
+                    <td>Nov &ndash; Feb</td>
+                    <td>Raas Sandstone Court (Jodhpur), Casa Laterita (Goa)</td>
+                  </tr>
+                  <tr>
+                    <td class="season-name">Monsoon</td>
+                    <td>Jun &ndash; Sep</td>
+                    <td>Vana Timber Sanctuary (Coorg), Cloudline Glass House (Munnar)</td>
+                  </tr>
+                  <tr>
+                    <td class="season-name">Autumn</td>
+                    <td>Sep &ndash; Nov</td>
+                    <td>Kaza Earth House (Spiti), Indus Solar Pavilion (Leh)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 04 — IN RESIDENCE (GUEST DISPATCHES)
+         ========================================================================= -->
+    <section id="in-residence" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-title">
+            <p class="eyebrow"><span class="reveal-mask"><span class="reveal-line">04 / IN RESIDENCE</span></span></p>
+            <h2 class="section-h2">
+              <span class="reveal-mask">
+                <span class="reveal-line" style="--delay: 80ms;">
+                  Notes left behind <span class="muted-heading">by recent guests.</span>
+                </span>
+              </span>
+            </h2>
+          </div>
+          <p class="lead-copy">
+            Entries transcribed from the linen logbooks kept on the reading desk of each house.
+          </p>
+        </div>
+
+        <div class="dispatches-grid">
+          <article class="arch-card dispatch-card reveal-card" style="--delay: 60ms;">
+            <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+            <div>
+              <div class="dispatch-top">
+                <span>REF 01 / KAZA EARTH HOUSE</span>
+                <span>OCT 2026</span>
+              </div>
+              <p class="dispatch-quote">
+                By dusk the valley dropped to minus four, yet the rammed-earth bedroom held the afternoon sun like a warm kiln. Four days without a single notification, reading beside a south window cut straight into the snowline.
+              </p>
+            </div>
+            <div class="dispatch-author">
+              <div>
+                <p class="author-name">Ananya Kulkarni</p>
+                <p class="author-role">Conservation Architect, Mumbai</p>
+              </div>
+              <span class="author-monogram" aria-hidden="true">AK</span>
+            </div>
+          </article>
+
+          <article class="arch-card dispatch-card reveal-card" style="--delay: 140ms;">
+            <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+            <div>
+              <div class="dispatch-top">
+                <span>REF 02 / CASA LATERITA</span>
+                <span>AUG 2026</span>
+              </div>
+              <p class="dispatch-quote">
+                Rain fell straight down the open courtyard for two hours every afternoon while we sat completely dry under the deep lime veranda. Easily the most composed domestic space I have photographed in Goa.
+              </p>
+            </div>
+            <div class="dispatch-author">
+              <div>
+                <p class="author-name">Vikramaditya Nair</p>
+                <p class="author-role">Architectural Photographer, Bengaluru</p>
+              </div>
+              <span class="author-monogram" aria-hidden="true">VN</span>
+            </div>
+          </article>
+
+          <article class="arch-card dispatch-card reveal-card" style="--delay: 220ms;">
+            <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+            <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+            <div>
+              <div class="dispatch-top">
+                <span>REF 05 / RAAS SANDSTONE COURT</span>
+                <span>JAN 2026</span>
+              </div>
+              <p class="dispatch-quote">
+                At noon the Chittar stone jalis cast a shifting grid across the polished floor that made you want to stay indoors and write. Unhurried hospitality that knows exactly when to step back.
+              </p>
+            </div>
+            <div class="dispatch-author">
+              <div>
+                <p class="author-name">Meera Sengupta</p>
+                <p class="author-role">Essayist &amp; Editor, New Delhi</p>
+              </div>
+              <span class="author-monogram" aria-hidden="true">MS</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 05 — PRIVATE CONCIERGE STRIP
+         ========================================================================= -->
+    <section id="concierge" class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="arch-card arch-card--strong concierge-box reveal-card">
+          <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+          <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+          <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+          <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+          <div>
+            <p class="eyebrow" style="margin-bottom:0.85rem;">05 / PRIVATE CONCIERGE</p>
+            <h2 class="section-h2" style="margin-bottom:0.9rem;">
+              Plan a slower <span class="muted-heading">itinerary.</span>
+            </h2>
+            <p class="body-copy" style="max-width:520px;">
+              For multi-residence routes across Rajasthan and the Western Ghats, architectural studio sabbaticals, or seasonal calendar dispatches, leave your email with our Mumbai desk.
+            </p>
+          </div>
+
+          <div>
+            <form id="concierge-form" class="concierge-form" novalidate>
+              <label for="concierge-email" class="sr-only">Email address for Private Concierge</label>
+              <input
+                id="concierge-email"
+                type="email"
+                required
+                placeholder="name@studio.in"
+                class="field-input"
+              />
+              <button type="submit" class="btn btn--ink">Request Dossier</button>
+            </form>
+            <p id="concierge-feedback" class="concierge-feedback" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       HIGH-SPACED ARCHITECTURAL FOOTER (128px TOP / 88px BOTTOM DESKTOP)
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: Lande Editorial Colophon -->
+        <div>
+          <div class="brand-wordmark" style="margin-bottom:1.35rem;">
+            <span class="brand-crosshair" aria-hidden="true">+</span>
+            <span>LANDE</span>
+          </div>
+          <p class="meta-sm" style="max-width:300px;margin:0 0 1.5rem;">
+            An independent Indian hospitality archive connecting discerning travellers with privately owned, climate-responsive architectural residences.
+          </p>
+          <p class="eyebrow" style="color:var(--ink-primary);">CIN U55101MH2024PTC418290</p>
+        </div>
+
+        <!-- Col 2: Collection Links -->
+        <div>
+          <h3 class="footer-col-title">Collection</h3>
+          <ul class="footer-links">
+            <li><a href="#collection" data-footer-biome="all">01 / All Residences</a></li>
+            <li><a href="#collection" data-footer-biome="mountains">02 / Himalayan Mountains</a></li>
+            <li><a href="#collection" data-footer-biome="coastal">03 / Coastal Laterite</a></li>
+            <li><a href="#collection" data-footer-biome="desert">04 / Thar Sandstone</a></li>
+            <li><a href="#collection" data-footer-biome="forest">05 / Western Ghats Forest</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Practice Links -->
+        <div>
+          <h3 class="footer-col-title">Practice</h3>
+          <ul class="footer-links">
+            <li><a href="#standard">The Architectural Standard</a></li>
+            <li><a href="#field-notes">Field Notes Journal</a></li>
+            <li><a href="#in-residence">Guest Logbooks</a></li>
+            <li><a href="#concierge">Private Sabbaticals</a></li>
+            <li><a href="#hero-booking">Tariff &amp; 18% GST Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact & Mumbai Desk -->
+        <div>
+          <h3 class="footer-col-title">Contact &amp; Mumbai Desk</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:desk@lande.in">desk@lande.in</a></li>
+            <li><a href="tel:+912248902114" class="tabular">+91 22 4890 2114</a></li>
+            <li class="meta-sm" style="line-height:1.65;">
+              14 Kala Ghoda Chambers,<br />
+              Fort, Mumbai 400001, India
+            </li>
+            <li class="eyebrow" style="margin-top:0.25rem;">MON &ndash; SAT &middot; 09:30 &ndash; 19:00 IST</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 LANDE ARCHITECTURAL STAYS INDIA. ALL RIGHTS RESERVED.</span>
+        <span>18.9281° N, 72.8321° E &middot; TARRIFFS IN INR (&#8377;)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       DEDICATED GIANT BOTTOM-MASKED BRAND WORDMARK — STRICTLY OUTSIDE </footer>
+       ========================================================================= -->
+  <section class="giant-wordmark-section" aria-label="Lande Brand Wordmark">
+    <p class="giant-wordmark">LANDE</p>
+  </section>
+
+  <!-- =========================================================================
+       INTERACTIVE BOOKING MODAL (SHARP '+'-CORNER DOTTED + LIVE INR & 18% GST)
+       ========================================================================= -->
+  <div
+    id="booking-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="arch-card arch-card--strong modal-dialog">
+      <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+      <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+      <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+      <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+      <div class="modal-header">
+        <div>
+          <p id="modal-eyebrow" class="eyebrow" style="margin-bottom:0.45rem;"></p>
+          <h3 id="modal-title" class="heading-h3"></h3>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close reservation dialog">&times;</button>
+      </div>
+
+      <!-- Reservation Form View -->
+      <div id="modal-form-view" class="modal-form-view">
+        <div class="modal-grid">
+          <div>
+            <div class="modal-thumb-wrap">
+              <div class="modal-thumb">
+                <img id="modal-img" src="" alt="" />
+                <span id="modal-img-plate" class="img-plate img-plate--tl"></span>
+              </div>
+            </div>
+            <p id="modal-desc" class="body-copy" style="font-size:var(--text-sm);margin-bottom:0.85rem;"></p>
+            <p id="modal-specs" class="eyebrow" style="color:var(--ink-primary);"></p>
+          </div>
+
+          <div>
+            <div class="modal-dates-row">
+              <div>
+                <label for="modal-checkin" class="field-label">Check-In</label>
+                <input id="modal-checkin" type="date" class="field-input" />
+              </div>
+              <div>
+                <label for="modal-checkout" class="field-label">Check-Out</label>
+                <input id="modal-checkout" type="date" class="field-input" />
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label">Guests</span>
+              <div class="guest-stepper">
+                <button type="button" id="modal-guests-dec" class="stepper-btn" aria-label="Decrease guests">&minus;</button>
+                <span id="modal-guests-val" class="stepper-val">02 Guests</span>
+                <button type="button" id="modal-guests-inc" class="stepper-btn" aria-label="Increase guests">+</button>
+              </div>
+              <p id="modal-cap-note" class="meta-sm" style="margin:0.4rem 0 0;font-size:0.75rem;"></p>
+            </div>
+
+            <!-- Live INR + 18% GST Tariff Breakdown -->
+            <div class="tariff-box">
+              <div class="tariff-row">
+                <span id="tariff-line-label"></span>
+                <strong id="tariff-subtotal"></strong>
+              </div>
+              <div class="tariff-row">
+                <span>GST (18%)</span>
+                <strong id="tariff-gst"></strong>
+              </div>
+              <div class="tariff-row tariff-total">
+                <span>Total Tariff (INR)</span>
+                <span id="tariff-total"></span>
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button type="button" id="modal-confirm-btn" class="btn btn--ink">Confirm Reservation</button>
+              <button type="button" id="modal-cancel-btn" class="btn btn--dotted">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant Confirmation View -->
+      <div id="modal-success-view" class="modal-success">
+        <p class="eyebrow" style="margin-bottom:0.75rem;">RESERVATION LOGGED</p>
+        <h4 id="success-residence" class="heading-h3" style="margin-bottom:0.85rem;"></h4>
+        <p id="success-copy" class="body-copy" style="max-width:480px;margin:0 auto;"></p>
+        <div class="booking-ref-plate">
+          REFERENCE &middot; <span id="success-ref"></span>
+        </div>
+        <div>
+          <button type="button" id="success-close-btn" class="btn btn--ink">Return to Collection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES
+       Typewriter, IntersectionObserver Wipes/Reveals, Live Counts, GST Calculator
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. CURATED INDIAN ARCHITECTURAL RESIDENCES DATA
+         ----------------------------------------------------------------------- */
+      const RESIDENCES = [
+        {
+          id: 'kaza-earth-house',
+          index: '01',
+          stamp: '01 / SPITI VALLEY',
+          elevation: '3,800 M ELEVATION',
+          name: 'Kaza Earth House',
+          regionKey: 'spiti',
+          location: 'Spiti Valley, Himachal Pradesh',
+          biome: 'mountains',
+          biomeLabel: 'Mountains',
+          pricePerNight: 28500,
+          maxGuests: 2,
+          specs: 'Rammed Earth · 2 Guests · 140 sq m',
+          image: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=01+KAZA+EARTH+HOUSE',
+          description:
+            'Built from compressed valley soil and willow-reed ceilings, this high-altitude refuge holds the midday warmth long after the Himalayan night drops below freezing.',
+        },
+        {
+          id: 'casa-laterita',
+          index: '02',
+          stamp: '02 / ASSAGAO GOA',
+          elevation: '45 M ELEVATION',
+          name: 'Casa Laterita',
+          regionKey: 'goa',
+          location: 'Assagao, Goa',
+          biome: 'coastal',
+          biomeLabel: 'Coastal',
+          pricePerNight: 34000,
+          maxGuests: 4,
+          specs: 'Red Laterite & Lime · 4 Guests · 260 sq m',
+          image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=02+CASA+LATERITA',
+          description:
+            'Hand-cut red laterite walls frame an inner rain courtyard where lime-plastered verandas open quietly into old mango and frangipani groves.',
+        },
+        {
+          id: 'indus-solar-pavilion',
+          index: '03',
+          stamp: '03 / LEH LADAKH',
+          elevation: '3,520 M ELEVATION',
+          name: 'Indus Solar Pavilion',
+          regionKey: 'ladakh',
+          location: 'Leh, Ladakh',
+          biome: 'mountains',
+          biomeLabel: 'Mountains',
+          pricePerNight: 31000,
+          maxGuests: 2,
+          specs: 'Passive Solar & Poplar · 2 Guests · 165 sq m',
+          image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=03+INDUS+SOLAR+PAVILION',
+          description:
+            'Oriented to the winter sun along a dry glacial ridge, pairing raw poplar beams with deep south-facing glazing that turns the Zanskar range into a living mural.',
+        },
+        {
+          id: 'cloudline-glass-house',
+          index: '04',
+          stamp: '04 / MUNNAR KERALA',
+          elevation: '1,640 M ELEVATION',
+          name: 'Cloudline Glass House',
+          regionKey: 'kerala',
+          location: 'Munnar, Kerala',
+          biome: 'forest',
+          biomeLabel: 'Forest',
+          pricePerNight: 24500,
+          maxGuests: 4,
+          specs: 'Blackened Steel & Glass · 4 Guests · 190 sq m',
+          image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=04+CLOUDLINE+GLASS+HOUSE',
+          description:
+            'Cantilevered over sixty acres of misted tea terraces, where blackened steel frames dissolve into shifting morning fog and cardamom-scented air.',
+        },
+        {
+          id: 'raas-sandstone-court',
+          index: '05',
+          stamp: '05 / JODHPUR',
+          elevation: '240 M ELEVATION',
+          name: 'Raas Sandstone Court',
+          regionKey: 'rajasthan',
+          location: 'Jodhpur, Rajasthan',
+          biome: 'desert',
+          biomeLabel: 'Desert',
+          pricePerNight: 38000,
+          maxGuests: 6,
+          specs: 'Chittar Stone & Araish · 6 Guests · 320 sq m',
+          image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=05+RAAS+SANDSTONE+COURT',
+          description:
+            'Carved from local Chittar stone with deep jali screens that sift the Thar glare into cool geometric shadows across hand-burnished Araish floors.',
+        },
+        {
+          id: 'vana-timber-sanctuary',
+          index: '06',
+          stamp: '06 / MADIKERI COORG',
+          elevation: '1,180 M ELEVATION',
+          name: 'Vana Timber Sanctuary',
+          regionKey: 'coorg',
+          location: 'Madikeri, Coorg',
+          biome: 'forest',
+          biomeLabel: 'Forest',
+          pricePerNight: 26000,
+          maxGuests: 4,
+          specs: 'Reclaimed Jackwood · 4 Guests · 210 sq m',
+          image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=06+VANA+TIMBER+SANCTUARY',
+          description:
+            'Elevated on slender stilts above a coffee ravine, built from reclaimed jackwood and pitched Mangalore tile roofs tuned to the sound of monsoon rain.',
+        },
+      ];
+
+      /* -----------------------------------------------------------------------
+         2. APPLICATION STATE & HELPERS
+         ----------------------------------------------------------------------- */
+      const state = {
+        biome: 'all',
+        destination: 'all',
+        guests: 2,
+        checkin: '',
+        checkout: '',
+        activeStay: null,
+        modalGuests: 2,
+      };
+
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const pad2 = (n) => String(n).padStart(2, '0');
+
+      const formatINR = (amount) => {
+        try {
+          return new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 0,
+          }).format(amount);
+        } catch (err) {
+          return '₹' + Math.round(amount).toLocaleString('en-IN');
+        }
+      };
+
+      const toISODate = (dateObj) => {
+        return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+      };
+
+      const getInitialDates = () => {
+        const start = new Date();
+        start.setDate(start.getDate() + 5);
+        const end = new Date(start);
+        end.setDate(end.getDate() + 3);
+        return { checkin: toISODate(start), checkout: toISODate(end) };
+      };
+
+      const calcNights = (inVal, outVal) => {
+        if (!inVal || !outVal) return 3;
+        const diff = Math.round((new Date(outVal) - new Date(inVal)) / 86400000);
+        return diff >= 1 ? diff : 1;
+      };
+
+      /* -----------------------------------------------------------------------
+         3. HERO SINGLE-LINE TYPEWRITER EFFECT ("STAYS SHAPED BY SILENCE")
+         ----------------------------------------------------------------------- */
+      function initTypewriter() {
+        const target = document.getElementById('typewriter-text');
+        if (!target) return;
+
+        const phrase = 'STAYS SHAPED BY SILENCE';
+        if (prefersReducedMotion) {
+          target.textContent = phrase;
+          return;
+        }
+
+        let i = 0;
+        target.textContent = '';
+
+        function step() {
+          if (i < phrase.length) {
+            const ch = phrase.charAt(i);
+            target.textContent += ch;
+            i += 1;
+            window.setTimeout(step, ch === ' ' ? 85 : 60);
+          }
+        }
+
+        window.setTimeout(step, 300);
+      }
+
+      /* -----------------------------------------------------------------------
+         4. HERO LIVE COORDINATES TELEMETRY TICKER
+         ----------------------------------------------------------------------- */
+      function initCoordsTicker() {
+        const el = document.getElementById('hero-coords-ticker');
+        if (!el || prefersReducedMotion) return;
+
+        const frames = [
+          '32.24° N, 78.03° E · SPITI — GOA — LADAKH',
+          '15.59° N, 73.77° E · ASSAGAO — 45 M ELEV',
+          '34.15° N, 77.57° E · LEH — 3,520 M ELEV',
+          '10.08° N, 77.05° E · MUNNAR — 1,640 M ELEV',
+          '26.29° N, 73.02° E · JODHPUR — 240 M ELEV',
+          '12.42° N, 75.73° E · COORG — 1,180 M ELEV',
+        ];
+        let idx = 0;
+
+        window.setInterval(() => {
+          idx = (idx + 1) % frames.length;
+          el.textContent = frames[idx];
+        }, 4800);
+      }
+
+      /* -----------------------------------------------------------------------
+         5. WINDOW.INTERSECTIONOBSERVER — IMAGE L-TO-R WIPES & EDITORIAL REVEALS
+         ----------------------------------------------------------------------- */
+      let observer = null;
+
+      function initObserver() {
+        const staticTargets = document.querySelectorAll('.img-wipe, .reveal-line, .reveal-card, .reveal-rule');
+
+        if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+          staticTargets.forEach((node) => node.classList.add('is-visible'));
+          return;
+        }
+
+        observer = new window.IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            root: null,
+            rootMargin: '0px 0px -6% 0px',
+            threshold: 0.08,
+          }
+        );
+
+        staticTargets.forEach((node) => observer.observe(node));
+
+        // Trigger hero cover image wipe cleanly on initial paint
+        window.requestAnimationFrame(() => {
+          window.setTimeout(() => {
+            const heroImg = document.getElementById('hero-cover-img');
+            if (heroImg) heroImg.classList.add('is-visible');
+          }, 80);
+        });
+      }
+
+      function observeContainer(container) {
+        const items = container.querySelectorAll('.img-wipe, .reveal-card');
+        if (!observer || prefersReducedMotion) {
+          items.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        items.forEach((el) => observer.observe(el));
+      }
+
+      /* -----------------------------------------------------------------------
+         6. COLLECTION FILTERING, LIVE INDEX COUNTS & CARD RENDERING
+         ----------------------------------------------------------------------- */
+      const staysGrid = document.getElementById('stays-grid');
+      const staysEmpty = document.getElementById('stays-empty');
+      const visibleCountLabel = document.getElementById('visible-count-label');
+      const indexResetBtn = document.getElementById('index-reset-btn');
+      const biomeButtons = document.querySelectorAll('#biome-index .index-btn');
+
+      function updateLiveBiomeCounts() {
+        const biomes = ['all', 'mountains', 'coastal', 'desert', 'forest'];
+        biomes.forEach((b) => {
+          const count = RESIDENCES.filter((r) => {
+            const matchBiome = b === 'all' || r.biome === b;
+            const matchDest = state.destination === 'all' || r.regionKey === state.destination;
+            const matchGuests = r.maxGuests >= state.guests;
+            return matchBiome && matchDest && matchGuests;
+          }).length;
+          const badge = document.querySelector(`[data-count-for="${b}"]`);
+          if (badge) badge.textContent = pad2(count);
+        });
+      }
+
+      function getFilteredResidences() {
+        return RESIDENCES.filter((r) => {
+          const matchBiome = state.biome === 'all' || r.biome === state.biome;
+          const matchDest = state.destination === 'all' || r.regionKey === state.destination;
+          const matchGuests = r.maxGuests >= state.guests;
+          return matchBiome && matchDest && matchGuests;
+        });
+      }
+
+      function renderCollection() {
+        updateLiveBiomeCounts();
+        const matches = getFilteredResidences();
+        visibleCountLabel.textContent = `SHOWING ${pad2(matches.length)} OF ${pad2(RESIDENCES.length)}`;
+
+        const isFiltered = state.biome !== 'all' || state.destination !== 'all' || state.guests > 2;
+        indexResetBtn.style.display = isFiltered ? 'inline-block' : 'none';
+
+        if (matches.length === 0) {
+          staysGrid.innerHTML = '';
+          staysGrid.style.display = 'none';
+          staysEmpty.classList.add('is-visible');
+          return;
+        }
+
+        staysEmpty.classList.remove('is-visible');
+        staysGrid.style.display = 'grid';
+
+        staysGrid.innerHTML = matches
+          .map((stay, idx) => {
+            const delay = idx * 80;
+            return `
+              <article class="arch-card stay-card reveal-card" style="--delay: ${delay}ms;">
+                <span class="corner-plus corner-plus--tl" aria-hidden="true"></span>
+                <span class="corner-plus corner-plus--tr" aria-hidden="true"></span>
+                <span class="corner-plus corner-plus--bl" aria-hidden="true"></span>
+                <span class="corner-plus corner-plus--br" aria-hidden="true"></span>
+
+                <div class="stay-media-pad">
+                  <div class="media-frame media-frame--stay">
+                    <img
+                      src="${stay.image}"
+                      alt="${stay.name} in ${stay.location}"
+                      loading="lazy"
+                      class="img-wipe"
+                      onerror="this.onerror=null;this.src='${stay.fallback}';"
+                    />
+                    <span class="img-plate img-plate--tl">${stay.stamp}</span>
+                    <span class="img-plate img-plate--br">${stay.elevation}</span>
+                  </div>
+                </div>
+
+                <div class="stay-body">
+                  <div>
+                    <p class="stay-location">${stay.location}</p>
+                    <h3 class="heading-h3" style="margin-top:0.35rem;">${stay.name}</h3>
+                  </div>
+                  <p class="body-copy" style="font-size:0.9375rem;">${stay.description}</p>
+                  <div class="stay-specs">${stay.specs}</div>
+                </div>
+
+                <div class="stay-footer">
+                  <div>
+                    <span class="stay-price">${formatINR(stay.pricePerNight)}</span>
+                    <span class="stay-price-unit"> / night</span>
+                  </div>
+                  <button type="button" class="stay-reserve-btn" data-open-stay="${stay.id}">
+                    <span>Reserve Stay</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        staysGrid.querySelectorAll('[data-open-stay]').forEach((btn) => {
+          btn.addEventListener('click', () => openModal(btn.getAttribute('data-open-stay')));
+        });
+
+        observeContainer(staysGrid);
+      }
+
+      function selectBiome(biomeKey, scrollToSection) {
+        state.biome = biomeKey;
+        biomeButtons.forEach((btn) => {
+          const active = btn.getAttribute('data-biome') === biomeKey;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        renderCollection();
+        if (scrollToSection) {
+          document.getElementById('collection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      biomeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => selectBiome(btn.getAttribute('data-biome'), false));
+      });
+
+      document.querySelectorAll('[data-footer-biome]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          state.destination = 'all';
+          document.getElementById('search-destination').value = 'all';
+          document.getElementById('search-feedback').classList.remove('is-visible');
+          selectBiome(link.getAttribute('data-footer-biome'), true);
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         7. HERO BOOKING SEARCH BAR
+         ----------------------------------------------------------------------- */
+      const initialDates = getInitialDates();
+      state.checkin = initialDates.checkin;
+      state.checkout = initialDates.checkout;
+
+      const destEl = document.getElementById('search-destination');
+      const heroInEl = document.getElementById('search-checkin');
+      const heroOutEl = document.getElementById('search-checkout');
+      const heroGuestsVal = document.getElementById('hero-guests-val');
+      const searchFeedback = document.getElementById('search-feedback');
+      const searchFeedbackCopy = document.getElementById('search-feedback-copy');
+
+      heroInEl.value = state.checkin;
+      heroOutEl.value = state.checkout;
+
+      function updateHeroGuestLabel() {
+        heroGuestsVal.textContent = `${pad2(state.guests)} ${state.guests === 1 ? 'Guest' : 'Guests'}`;
+      }
+
+      document.getElementById('hero-guests-dec').addEventListener('click', () => {
+        if (state.guests > 1) {
+          state.guests -= 1;
+          updateHeroGuestLabel();
+          renderCollection();
+        }
+      });
+
+      document.getElementById('hero-guests-inc').addEventListener('click', () => {
+        if (state.guests < 6) {
+          state.guests += 1;
+          updateHeroGuestLabel();
+          renderCollection();
+        }
+      });
+
+      document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.destination = destEl.value;
+        state.checkin = heroInEl.value || initialDates.checkin;
+        state.checkout = heroOutEl.value || initialDates.checkout;
+
+        if (new Date(state.checkout) <= new Date(state.checkin)) {
+          const bumped = new Date(state.checkin);
+          bumped.setDate(bumped.getDate() + 2);
+          state.checkout = toISODate(bumped);
+          heroOutEl.value = state.checkout;
+        }
+
+        selectBiome('all', false);
+        const matches = getFilteredResidences();
+        const nights = calcNights(state.checkin, state.checkout);
+        const regionLabel = destEl.options[destEl.selectedIndex].text.replace(/\s*\(\d+\)/, '');
+
+        searchFeedbackCopy.textContent =
+          matches.length > 0
+            ? `${pad2(matches.length)} architectural ${matches.length === 1 ? 'residence' : 'residences'} available in ${regionLabel} for ${pad2(state.guests)} ${state.guests === 1 ? 'guest' : 'guests'} (${nights} ${nights === 1 ? 'night' : 'nights'}).`
+            : `No residences in ${regionLabel} accommodate ${state.guests} guests. Adjust party size or region.`;
+
+        searchFeedback.classList.add('is-visible');
+        document.getElementById('collection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      function resetAllFilters() {
+        state.biome = 'all';
+        state.destination = 'all';
+        state.guests = 2;
+        destEl.value = 'all';
+        updateHeroGuestLabel();
+        searchFeedback.classList.remove('is-visible');
+        selectBiome('all', false);
+      }
+
+      document.getElementById('search-reset-btn').addEventListener('click', resetAllFilters);
+      indexResetBtn.addEventListener('click', resetAllFilters);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+
+      /* -----------------------------------------------------------------------
+         8. INTERACTIVE RESERVATION MODAL (REAL-TIME INR + 18% GST BREAKDOWN)
+         ----------------------------------------------------------------------- */
+      const modalOverlay = document.getElementById('booking-modal');
+      const modalFormView = document.getElementById('modal-form-view');
+      const modalSuccessView = document.getElementById('modal-success-view');
+      const modalIn = document.getElementById('modal-checkin');
+      const modalOut = document.getElementById('modal-checkout');
+      const modalGuestsVal = document.getElementById('modal-guests-val');
+      const modalCapNote = document.getElementById('modal-cap-note');
+
+      function updateTariff() {
+        if (!state.activeStay) return;
+
+        if (modalIn.value && modalOut.value && new Date(modalOut.value) <= new Date(modalIn.value)) {
+          const next = new Date(modalIn.value);
+          next.setDate(next.getDate() + 2);
+          modalOut.value = toISODate(next);
+        }
+
+        const nights = calcNights(modalIn.value, modalOut.value);
+        const subtotal = nights * state.activeStay.pricePerNight;
+        const gst = Math.round(subtotal * 0.18);
+        const total = subtotal + gst;
+
+        document.getElementById('tariff-line-label').textContent =
+          `${formatINR(state.activeStay.pricePerNight)} × ${nights} ${nights === 1 ? 'night' : 'nights'}`;
+        document.getElementById('tariff-subtotal').textContent = formatINR(subtotal);
+        document.getElementById('tariff-gst').textContent = formatINR(gst);
+        document.getElementById('tariff-total').textContent = formatINR(total);
+      }
+
+      function openModal(stayId) {
+        const stay = RESIDENCES.find((r) => r.id === stayId);
+        if (!stay) return;
+
+        state.activeStay = stay;
+        state.modalGuests = Math.min(state.guests, stay.maxGuests);
+
+        document.getElementById('modal-eyebrow').textContent = `${stay.stamp} · ${stay.location}`;
+        document.getElementById('modal-title').textContent = stay.name;
+        document.getElementById('modal-img-plate').textContent = stay.elevation;
+        document.getElementById('modal-desc').textContent = stay.description;
+        document.getElementById('modal-specs').textContent = stay.specs;
+
+        const img = document.getElementById('modal-img');
+        img.src = stay.image;
+        img.alt = stay.name;
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = stay.fallback;
+        };
+
+        modalIn.value = state.checkin || initialDates.checkin;
+        modalOut.value = state.checkout || initialDates.checkout;
+        modalGuestsVal.textContent = `${pad2(state.modalGuests)} ${state.modalGuests === 1 ? 'Guest' : 'Guests'}`;
+        modalCapNote.textContent = `Maximum occupancy: ${pad2(stay.maxGuests)} guests.`;
+
+        modalFormView.classList.remove('is-hidden');
+        modalSuccessView.classList.remove('is-visible');
+        updateTariff();
+
+        modalOverlay.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modalOverlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      modalIn.addEventListener('change', updateTariff);
+      modalOut.addEventListener('change', updateTariff);
+
+      document.getElementById('modal-guests-dec').addEventListener('click', () => {
+        if (state.modalGuests > 1) {
+          state.modalGuests -= 1;
+          modalGuestsVal.textContent = `${pad2(state.modalGuests)} ${state.modalGuests === 1 ? 'Guest' : 'Guests'}`;
+        }
+      });
+
+      document.getElementById('modal-guests-inc').addEventListener('click', () => {
+        if (state.activeStay && state.modalGuests < state.activeStay.maxGuests) {
+          state.modalGuests += 1;
+          modalGuestsVal.textContent = `${pad2(state.modalGuests)} ${state.modalGuests === 1 ? 'Guest' : 'Guests'}`;
+        }
+      });
+
+      document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+        if (!state.activeStay) return;
+        const nights = calcNights(modalIn.value, modalOut.value);
+        const subtotal = nights * state.activeStay.pricePerNight;
+        const total = subtotal + Math.round(subtotal * 0.18);
+        const refNum = `LND-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        document.getElementById('success-residence').textContent = state.activeStay.name;
+        document.getElementById('success-copy').textContent =
+          `Reserved for ${pad2(state.modalGuests)} ${state.modalGuests === 1 ? 'guest' : 'guests'} across ${nights} ${nights === 1 ? 'night' : 'nights'} (${modalIn.value} to ${modalOut.value}). Total inclusive of 18% GST: ${formatINR(total)}. Our Mumbai desk will send your architectural dossier shortly.`;
+        document.getElementById('success-ref').textContent = refNum;
+
+        modalFormView.classList.add('is-hidden');
+        modalSuccessView.classList.add('is-visible');
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+      document.getElementById('success-close-btn').addEventListener('click', closeModal);
+
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (modalOverlay.classList.contains('is-open')) closeModal();
+          setMobileDrawer(false);
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         9. MOBILE NAVIGATION DRAWER & PRIVATE CONCIERGE FORM
+         ----------------------------------------------------------------------- */
+      const menuToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+
+      function setMobileDrawer(open) {
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        menuToggle.setAttribute('aria-expanded', String(open));
+        iconOpen.style.display = open ? 'none' : 'block';
+        iconClose.style.display = open ? 'block' : 'none';
+      }
+
+      menuToggle.addEventListener('click', () => {
+        setMobileDrawer(!mobileDrawer.classList.contains('is-open'));
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMobileDrawer(false));
+      });
+
+      const conciergeForm = document.getElementById('concierge-form');
+      const conciergeEmail = document.getElementById('concierge-email');
+      const conciergeFeedback = document.getElementById('concierge-feedback');
+
+      conciergeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = conciergeEmail.value.trim();
+        if (!email || !email.includes('@') || !email.includes('.')) {
+          conciergeFeedback.textContent = 'Please enter a valid email address so our Mumbai desk can respond.';
+          conciergeFeedback.classList.add('is-visible');
+          return;
+        }
+        conciergeFeedback.textContent = `Logged — the 2026 Lande architectural dossier and itinerary calendar have been queued for ${email}.`;
+        conciergeFeedback.classList.add('is-visible');
+        conciergeEmail.value = '';
+      });
+
+      /* -----------------------------------------------------------------------
+         10. BOOTSTRAP
+         ----------------------------------------------------------------------- */
+      initObserver();
+      renderCollection();
+      initTypewriter();
+      initCoordsTicker();
+    })();
+  </script>
+</body>
+</html>
