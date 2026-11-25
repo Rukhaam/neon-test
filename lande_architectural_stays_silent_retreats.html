@@ -39,8 +39,8 @@
       --text-base: 1rem;                                    /* 16px — body copy & descriptions */
       --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);       /* 17px–20px — editorial intros */
       --text-h3: clamp(1.25rem, 1.8vw, 1.5rem);             /* 20px–24px — card & module titles */
-      --text-h2: clamp(2rem, 4.2vw, 3.35rem);               /* 32px–54px — section headings */
-      --text-h1: clamp(1.05rem, 3.5vw, 3.45rem);            /* Single-line typewriter hero display */
+      --text-h2: clamp(1.85rem, 3.6vw, 3.15rem);               /* 32px–54px — section headings */
+      --text-h1: clamp(1.35rem, 6vw, 5.25rem);            /* Single-line typewriter hero display */
 
       /* Spatial & Motion Tokens */
       --container-max: 1360px;
@@ -576,7 +576,7 @@
       font-weight: 500;
       text-transform: uppercase;
       white-space: nowrap;
-      letter-spacing: clamp(0.08em, 0.14vw + 0.08em, 0.15em);
+      letter-spacing: -0.045em;
       line-height: 1.15;
       color: #FFFFFF;
       display: inline-flex;
@@ -847,19 +847,24 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      clip-path: inset(0 100% 0 0);
-      transform: scale(0.96);
-      transition: clip-path 1.1s var(--ease-editorial), transform 1.1s var(--ease-editorial);
-      will-change: clip-path, transform;
+      display: block;
+      transform: scale(1);
+      transition: transform 650ms var(--ease-editorial);
     }
 
-    .img-wipe.is-visible {
-      clip-path: inset(0 0% 0 0);
-      transform: scale(1.04);
-    }
+    @media (prefers-reduced-motion: no-preference) {
+      .img-wipe.is-visible {
+        animation: image-arrival 850ms var(--ease-editorial) backwards;
+      }
 
-    .arch-card:hover .img-wipe.is-visible {
-      transform: scale(1.08);
+      @keyframes image-arrival {
+        from { clip-path: inset(0 0 12% 0); transform: scale(1.055); }
+        to { clip-path: inset(0); transform: scale(1); }
+      }
+
+      @media (hover: hover) {
+        .arch-card:hover .img-wipe { transform: scale(1.035); }
+      }
     }
 
     /* High z-index Text Index Plates Pinned Above Cover Images (z-index: 15) */
@@ -1835,7 +1840,7 @@
       <div class="hero-cover">
         <img
           id="hero-cover-img"
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=85"
+          src="images/photo-1600585154340-be6161a56a0c.jpg"
           alt="Minimalist architectural retreat framed in stone, glass, and daylight"
           class="img-wipe"
           onerror="this.onerror=null;this.src='https://placehold.co/2200x1300/181816/FFFFFF?text=LANDE+ARCHITECTURAL+RETREATS';"
@@ -2180,7 +2185,7 @@
 
             <div class="media-frame media-frame--essay">
               <img
-                src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1500&q=85"
+                src="images/photo-1600585152220-90363fe7e115.jpg"
                 alt="Lime-plastered minimalist architectural courtyard lit by oblique afternoon sun"
                 class="img-wipe"
                 loading="lazy"
@@ -2583,7 +2588,7 @@
           pricePerNight: 28500,
           maxGuests: 2,
           specs: 'Rammed Earth · 2 Guests · 140 sq m',
-          image: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1400&q=85',
+          image: 'images/photo-1518780664697-55e3ad937233.jpg',
           fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=01+KAZA+EARTH+HOUSE',
           description:
             'Built from compressed valley soil and willow-reed ceilings, this high-altitude refuge holds the midday warmth long after the Himalayan night drops below freezing.',
@@ -2601,7 +2606,7 @@
           pricePerNight: 34000,
           maxGuests: 4,
           specs: 'Red Laterite & Lime · 4 Guests · 260 sq m',
-          image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+          image: 'images/photo-1600607687939-ce8a6c25118c.jpg',
           fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=02+CASA+LATERITA',
           description:
             'Hand-cut red laterite walls frame an inner rain courtyard where lime-plastered verandas open quietly into old mango and frangipani groves.',
@@ -2619,7 +2624,7 @@
           pricePerNight: 31000,
           maxGuests: 2,
           specs: 'Passive Solar & Poplar · 2 Guests · 165 sq m',
-          image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=85',
+          image: 'images/photo-1512917774080-9991f1c4c750.jpg',
           fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=03+INDUS+SOLAR+PAVILION',
           description:
             'Oriented to the winter sun along a dry glacial ridge, pairing raw poplar beams with deep south-facing glazing that turns the Zanskar range into a living mural.',
@@ -2637,7 +2642,7 @@
           pricePerNight: 24500,
           maxGuests: 4,
           specs: 'Blackened Steel & Glass · 4 Guests · 190 sq m',
-          image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+          image: 'images/photo-1600596542815-ffad4c1539a9.jpg',
           fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=04+CLOUDLINE+GLASS+HOUSE',
           description:
             'Cantilevered over sixty acres of misted tea terraces, where blackened steel frames dissolve into shifting morning fog and cardamom-scented air.',
@@ -2655,7 +2660,7 @@
           pricePerNight: 38000,
           maxGuests: 6,
           specs: 'Chittar Stone & Araish · 6 Guests · 320 sq m',
-          image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1400&q=85',
+          image: 'images/photo-1600566753376-12c8ab7fb75b.jpg',
           fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=05+RAAS+SANDSTONE+COURT',
           description:
             'Carved from local Chittar stone with deep jali screens that sift the Thar glare into cool geometric shadows across hand-burnished Araish floors.',
@@ -2673,7 +2678,7 @@
           pricePerNight: 26000,
           maxGuests: 4,
           specs: 'Reclaimed Jackwood · 4 Guests · 210 sq m',
-          image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=85',
+          image: 'images/photo-1600585154526-990dced4db0d.jpg',
           fallback: 'https://placehold.co/1200x900/F7F7F5/0A0A0A?text=06+VANA+TIMBER+SANCTUARY',
           description:
             'Elevated on slender stilts above a coffee ravine, built from reclaimed jackwood and pitched Mangalore tile roofs tuned to the sound of monsoon rain.',
